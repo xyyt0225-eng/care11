@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>跨境口腔项目 - 业务运转矩阵 V4.0</title>
+    <style>
+        :root {
+            --bg: #FFFFFF;
+            --text: #0F172A;
+            --text-light: #64748B;
+            --border: #E2E8F0;
+            --border-dark: #CBD5E1;
+            --blue: #2563EB;
+            --blue-bg: #EFF6FF;
+            --green: #059669;
+            --green-bg: #ECFDF5;
+            --yellow: #D97706;
+            --yellow-bg: #FFFBEB;
+            --red: #DC2626;
+            --red-bg: #FEF2F2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: #FAFAFA;
+            color: var(--text);
+            padding: 40px 20px;
+            line-height: 1.5;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: var(--bg);
+            border: 1px solid var(--border-dark);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+
+        /* 报告头部 */
+        .report-header {
+            padding: 24px 32px;
+            border-bottom: 2px solid var(--text);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .report-header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .report-header p {
+            color: var(--text-light);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+        .report-meta {
+            text-align: right;
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        /* 状态筛选 */
+        .filter-bar {
+            padding: 14px 32px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .filter-label {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-right: 4px;
+        }
+        .chip {
+            font-size: 12px;
+            padding: 4px 14px;
+            border: 1px solid var(--border-dark);
+            background: #fff;
+            border-radius: 999px;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: all .15s;
+            user-select: none;
+        }
+        .chip:hover { border-color: var(--blue); color: var(--blue); }
+        .chip.active {
+            background: var(--text);
+            border-color: var(--text);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* 核心流程带 */
+        .workflow-bar {
+            padding: 24px 32px;
+            border-bottom: 1px solid var(--border);
+            background: #F8FAFC;
+        }
+        .workflow-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .workflow-nodes {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .wf-node {
+            background: #FFFFFF;
+            border: 1px solid var(--border-dark);
+            padding: 8px 16px;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+        .wf-node:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+            background: var(--blue-bg);
+            transform: translateY(-2px);
+        }
+        .wf-arrow {
+            color: var(--border-dark);
+            font-family: monospace;
+            font-size: 16px;
+        }
+        .wf-node-sub {
+            display: block;
+            font-size: 11px;
+            font-weight: normal;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        /* 管理层阵型区 */
+        .mgmt-section {
+            padding: 24px 32px;
+            border-bottom: 1px solid var(--border);
+        }
+        .mgmt-chain {
+            font-size: 12px;
+            color: var(--text-light);
+            border: 1px dashed var(--border-dark);
+            background: #F8FAFC;
+            padding: 8px 12px;
+            margin-bottom: 16px;
+            line-height: 1.8;
+        }
+        .mgmt-chain strong { color: var(--text); }
+        .mgmt-grid {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .mgmt-card {
+            flex: 1 1 320px;
+            border: 1px solid var(--border-dark);
+            background: #fff;
+            padding: 16px 18px;
+            transition: border-color .2s;
+        }
+        .mgmt-card:hover {
+            border-color: var(--blue);
+        }
+        .mgmt-card ul {
+            list-style: none;
+            margin-top: 8px;
+        }
+        .mgmt-card li {
+            font-size: 12px;
+            color: var(--text);
+            padding: 3px 0 3px 14px;
+            position: relative;
+        }
+        .mgmt-card li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 5px;
+            height: 5px;
+            background: var(--blue);
+        }
+        .mgmt-meta {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+        .mgmt-meta strong { color: var(--text); }
+        .mgmt-kpis {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .mgmt-kpi {
+            border: 1px solid var(--border);
+            background: #F8FAFC;
+            padding: 6px 10px;
+            font-size: 11px;
+            color: var(--text-light);
+        }
+        .mgmt-kpi strong {
+            display: block;
+            font-size: 15px;
+            color: var(--text);
+            font-variant-numeric: tabular-nums;
+        }
+        .mgmt-redline {
+            margin-top: 10px;
+            background: var(--red-bg);
+            border-left: 3px solid var(--red);
+            padding: 6px 10px;
+            font-size: 12px;
+            color: #7F1D1D;
+        }
+
+        /* 人员能力矩阵区 */
+        .staff-section {
+            padding: 0 32px 32px;
+        }
+        .staff-module {
+            border: 1px solid var(--border-dark);
+            margin-bottom: 16px;
+            background: #fff;
+        }
+        .staff-head {
+            background: #F1F5F9;
+            padding: 10px 16px;
+            font-weight: 700;
+            font-size: 14px;
+            border-bottom: 1px solid var(--border-dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .staff-head small {
+            font-size: 11px;
+            font-weight: normal;
+            color: var(--text-light);
+        }
+        .staff-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        .staff-col {
+            padding: 14px 16px 16px;
+        }
+        .staff-col + .staff-col {
+            border-left: 1px solid var(--border);
+        }
+        .staff-col-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            display: inline-block;
+            padding-bottom: 3px;
+            border-bottom: 2px solid var(--blue);
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        .staff-col.exec .staff-col-label { border-bottom-color: var(--green); }
+        .staff-role {
+            font-size: 13px;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        .staff-role small { color: var(--text-light); }
+        .staff-sub {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--blue);
+            margin: 10px 0 6px;
+        }
+        .staff-col.exec .staff-sub { color: var(--green); }
+        .skill-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .skill-chip {
+            font-size: 11px;
+            padding: 2px 8px;
+            border: 1px solid var(--blue);
+            color: var(--blue);
+            background: var(--blue-bg);
+        }
+        .staff-col.exec .skill-chip {
+            border-color: var(--green);
+            color: var(--green);
+            background: var(--green-bg);
+        }
+        .staff-col ul {
+            list-style: none;
+        }
+        .staff-col li {
+            font-size: 12px;
+            color: var(--text);
+            padding: 3px 0 3px 14px;
+            position: relative;
+        }
+        .staff-col li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 5px;
+            height: 5px;
+            background: var(--blue);
+        }
+        .staff-col.exec li::before { background: var(--green); }
+        .mgmt-tier {
+            display: inline-block;
+            font-size: 10px;
+            padding: 1px 8px;
+            border: 1px solid var(--blue);
+            color: var(--blue);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .mgmt-name {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        .mgmt-cadence {
+            margin-top: 8px;
+            font-size: 11px;
+            color: var(--text-light);
+        }
+
+        /* 矩阵表格区 */
+        .matrix-section {
+            padding: 32px;
+        }
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: 80px 1fr 1fr 1fr;
+            border-top: 1px solid var(--border-dark);
+            border-left: 1px solid var(--border-dark);
+        }
+
+        .matrix-cell {
+            border-right: 1px solid var(--border-dark);
+            border-bottom: 1px solid var(--border-dark);
+            padding: 16px;
+            position: relative;
+            min-height: 120px;
+        }
+
+        /* 表头 */
+        .m-header {
+            background: #F1F5F9;
+            font-weight: 700;
+            text-align: center;
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+        }
+        .m-header span {
+            display: block;
+            font-size: 11px;
+            font-weight: normal;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+        .m-sidebar {
+            background: #F8FAFC;
+            font-weight: 700;
+            text-align: center;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            letter-spacing: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-light);
+            border-bottom: 1px solid var(--border-dark);
+            border-right: 1px solid var(--border-dark);
+        }
+
+        /* 模块内容 */
+        .m-module {
+            background: #FFFFFF;
+            transition: background 0.2s, opacity 0.3s;
+            cursor: pointer;
+        }
+        .m-module:hover {
+            background: #F8FAFC;
+        }
+        .m-module.dimmed {
+            opacity: 0.15;
+            pointer-events: none;
+        }
+        .m-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            gap: 8px;
+        }
+        .m-title {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .m-tag {
+            font-size: 10px;
+            padding: 1px 6px;
+            border: 1px solid currentColor;
+            border-radius: 2px;
+            font-weight: normal;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .m-tag.green { color: var(--green); background: var(--green-bg); }
+        .m-tag.yellow { color: var(--yellow); background: var(--yellow-bg); }
+        .m-tag.red { color: var(--red); background: var(--red-bg); }
+
+        .m-details {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 6px;
+        }
+        .m-details strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+        .m-more {
+            margin-top: 8px;
+            font-size: 11px;
+            color: var(--blue);
+            opacity: 0;
+            transition: opacity .2s;
+        }
+        .m-module:hover .m-more { opacity: 1; }
+
+        /* 模块高亮闪烁(流程带联动) */
+        @keyframes flashPulse {
+            0%   { box-shadow: inset 0 0 0 2px var(--blue); background: var(--blue-bg); }
+            50%  { box-shadow: inset 0 0 0 4px var(--blue); }
+            100% { box-shadow: inset 0 0 0 2px var(--blue); background: var(--blue-bg); }
+        }
+        .m-module.flash {
+            animation: flashPulse 0.7s ease-in-out 2;
+        }
+
+        /* 提示框(桌面 hover 简版) */
+        .tooltip {
+            position: absolute;
+            background: #1E293B;
+            color: #fff;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            z-index: 100;
+            display: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 280px;
+            line-height: 1.6;
+            pointer-events: none;
+        }
+        .m-module:hover .tooltip {
+            display: block;
+            top: 100%;
+            left: 0;
+            margin-top: 4px;
+        }
+        @media (hover: none) {
+            .tooltip { display: none !important; }
+        }
+
+        /* ============ 移动端堆叠视图(默认隐藏) ============ */
+        .mobile-stack { display: none; }
+
+        /* ============ 详情抽屉 ============ */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.4);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .25s;
+            z-index: 900;
+        }
+        .drawer-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .drawer {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 400px;
+            max-width: 92vw;
+            height: 100%;
+            background: #fff;
+            box-shadow: -8px 0 32px rgba(0,0,0,0.12);
+            transition: right .3s cubic-bezier(.4,0,.2,1);
+            z-index: 1000;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .drawer.open { right: 0; }
+        .drawer-head {
+            padding: 20px 24px 16px;
+            border-bottom: 2px solid var(--text);
+            position: sticky;
+            top: 0;
+            background: #fff;
+            z-index: 2;
+        }
+        .drawer-head .d-title {
+            font-size: 17px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .drawer-close {
+            border: 1px solid var(--border-dark);
+            background: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1;
+            flex-shrink: 0;
+        }
+        .drawer-close:hover { border-color: var(--red); color: var(--red); }
+        .drawer-body { padding: 20px 24px 32px; }
+        .d-section { margin-bottom: 20px; }
+        .d-section h4 {
+            font-size: 12px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 8px;
+            padding-bottom: 4px;
+            border-bottom: 1px dashed var(--border);
+        }
+        .d-section ul { list-style: none; }
+        .d-section li {
+            font-size: 13px;
+            padding: 5px 0 5px 16px;
+            position: relative;
+            color: var(--text);
+        }
+        .d-section li::before {
+            content: "";
+            position: absolute;
+            left: 2px;
+            top: 12px;
+            width: 6px;
+            height: 6px;
+            background: var(--blue);
+        }
+        .d-kpis {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .d-kpi {
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            background: #F8FAFC;
+        }
+        .d-kpi .k-val {
+            font-size: 20px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+        .d-kpi .k-val small { font-size: 12px; font-weight: normal; color: var(--text-light); margin-left: 2px; }
+        .d-kpi .k-label { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+        .d-redline {
+            background: var(--red-bg);
+            border-left: 3px solid var(--red);
+            padding: 10px 12px;
+            font-size: 13px;
+            color: #7F1D1D;
+        }
+        .d-chain {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 12px;
+        }
+        .d-chain .chain-item {
+            border: 1px dashed var(--border-dark);
+            padding: 8px 12px;
+            color: var(--text-light);
+        }
+        .d-chain .chain-item strong { color: var(--text); }
+        .d-team {
+            font-size: 13px;
+            background: var(--blue-bg);
+            border-left: 3px solid var(--blue);
+            padding: 10px 12px;
+        }
+
+        /* 平滑滚动 */
+        html { scroll-behavior: smooth; }
+
+        /* 手机底部导航（桌面隐藏） */
+        .mobile-nav { display: none; }
+
+        /* 响应式 */
+        @media (max-width: 900px) {
+            body {
+                padding: 0 0 calc(58px + env(safe-area-inset-bottom));
+                font-size: 13px;
+                background: #F1F5F9;
+            }
+            .container {
+                border-left: none;
+                border-right: none;
+                border-top: none;
+                box-shadow: none;
+            }
+
+            /* 顶栏压缩 */
+            .report-header { padding: 16px; }
+            .report-header h1 { font-size: 17px; line-height: 1.4; }
+            .report-header p { display: none; }
+            .report-meta { text-align: left; font-size: 11px; }
+
+            /* 状态筛选：吸顶 + 更大点击区 */
+            .filter-bar {
+                padding: 10px 16px;
+                position: sticky;
+                top: 0;
+                z-index: 500;
+                background: #fff;
+                box-shadow: 0 2px 8px rgba(15,23,42,0.06);
+            }
+            .chip { padding: 6px 16px; font-size: 13px; }
+
+            /* 桌面矩阵隐藏,切换堆叠卡片 */
+            .desktop-matrix { display: none; }
+            .mobile-stack { display: block; }
+
+            /* 流程主线：横向滑动步骤条，不占垂直空间 */
+            .workflow-bar { padding: 14px 0 14px 16px; }
+            .workflow-title { margin-bottom: 10px; padding-right: 16px; }
+            .workflow-title::after {
+                content: "（左右滑动查看）";
+                font-weight: normal;
+                text-transform: none;
+                letter-spacing: 0;
+                color: var(--border-dark);
+                font-size: 11px;
+                margin-left: 6px;
+            }
+            .workflow-nodes {
+                flex-direction: row;
+                align-items: stretch;
+                gap: 8px;
+                counter-reset: wf;
+                overflow-x: auto;
+                padding: 2px 16px 10px;
+                -webkit-overflow-scrolling: touch;
+                scroll-snap-type: x proximity;
+            }
+            .wf-arrow { display: none; }
+            .wf-node {
+                flex: 0 0 auto;
+                width: 132px;
+                padding: 10px 12px;
+                border-radius: 10px;
+                box-shadow: 0 1px 4px rgba(15,23,42,0.06);
+                scroll-snap-align: start;
+                font-size: 12px;
+                line-height: 1.4;
+            }
+            .wf-node::before {
+                content: counter(wf);
+                counter-increment: wf;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 18px;
+                height: 18px;
+                border-radius: 50%;
+                background: var(--blue);
+                color: #fff;
+                font-size: 11px;
+                font-weight: 700;
+                margin-right: 6px;
+                vertical-align: -4px;
+            }
+            .wf-node-sub { font-size: 10px; margin-top: 4px; }
+
+            /* 管理层：双列圆角卡片 */
+            .mgmt-section { padding: 14px 16px 16px; }
+            .mgmt-chain {
+                border-radius: 10px;
+                font-size: 11px;
+                padding: 6px 10px;
+                margin-bottom: 12px;
+            }
+            .mgmt-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .mgmt-card {
+                flex: none;
+                border-radius: 10px;
+                border-color: var(--border);
+                box-shadow: 0 1px 4px rgba(15,23,42,0.06);
+                padding: 12px;
+            }
+            .mgmt-tier { font-size: 9px; padding: 1px 6px; margin-bottom: 6px; }
+            .mgmt-name { font-size: 13px; }
+            .mgmt-card .m-details { font-size: 11px; }
+            .mgmt-card li { font-size: 11px; padding: 2px 0 2px 12px; }
+            .mgmt-card li::before { top: 8px; width: 4px; height: 4px; }
+            .mgmt-meta { font-size: 11px; line-height: 1.6; margin-top: 8px; }
+            .mgmt-kpi { padding: 4px 8px; font-size: 10px; }
+            .mgmt-kpi strong { font-size: 13px; }
+            .mgmt-redline { font-size: 11px; padding: 5px 8px; margin-top: 8px; }
+
+            .matrix-section { padding: 14px 16px 16px; }
+
+            /* 业务矩阵：双列网格 */
+            .mobile-stack {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            /* 分组标题（占满整行） */
+            .ms-group-title {
+                grid-column: 1 / -1;
+                font-size: 13px;
+                font-weight: 700;
+                color: var(--text-light);
+                letter-spacing: 2px;
+                padding: 10px 2px 6px;
+                border-bottom: 2px solid var(--text);
+                margin-bottom: 0;
+            }
+
+            /* 模块卡片：App 列表风格，双列紧凑，左侧状态色条 + 右侧箭头 */
+            .ms-card {
+                position: relative;
+                border: 1px solid var(--border);
+                border-left-width: 4px;
+                border-radius: 10px;
+                padding: 12px 30px 12px 12px;
+                margin-bottom: 0;
+                background: #fff;
+                cursor: pointer;
+                transition: opacity .3s, transform .1s;
+                box-shadow: 0 1px 4px rgba(15,23,42,0.06);
+                display: flex;
+                flex-direction: column;
+            }
+            .ms-card:active { background: #F8FAFC; transform: scale(0.99); }
+            .ms-card[data-status="green"]  { border-left-color: var(--green); }
+            .ms-card[data-status="yellow"] { border-left-color: var(--yellow); }
+            .ms-card[data-status="red"]    { border-left-color: var(--red); }
+            .ms-card .m-title { font-size: 14px; }
+            .ms-card .m-title-row { margin-bottom: 4px; align-items: flex-start; }
+            .ms-card .m-tag { font-size: 9px; padding: 1px 5px; }
+            .ms-card .m-details { margin-top: 4px; font-size: 11px; line-height: 1.6; }
+            .ms-card::after {
+                content: "›";
+                position: absolute;
+                right: 10px;
+                top: 14px;
+                font-size: 20px;
+                color: var(--border-dark);
+                line-height: 1;
+            }
+            .ms-card.dimmed { opacity: 0.15; pointer-events: none; }
+            .ms-card.flash { animation: flashPulse 0.7s ease-in-out 2; }
+            .ms-card .m-details { margin-top: 8px; }
+            .ms-hint { display: none; }
+
+            /* 人员能力矩阵：双列圆角卡片 */
+            .staff-section { padding: 0 16px 20px; }
+            .staff-section .workflow-title { padding-bottom: 10px !important; }
+            #staffList {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .staff-module {
+                border-radius: 10px;
+                border: 1px solid var(--border);
+                box-shadow: 0 1px 4px rgba(15,23,42,0.06);
+                overflow: hidden;
+                margin-bottom: 0;
+            }
+            .staff-head {
+                font-size: 12px;
+                padding: 8px 12px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2px;
+            }
+            .staff-head small { font-size: 10px; line-height: 1.4; }
+            .staff-cols { grid-template-columns: 1fr; }
+            .staff-col { padding: 10px 12px; }
+            .staff-col + .staff-col {
+                border-left: none;
+                border-top: 1px solid var(--border);
+            }
+            .staff-col-label { font-size: 10px; margin-bottom: 5px; }
+            .staff-role { font-size: 11px; }
+            .staff-sub { font-size: 10px; margin: 8px 0 4px; }
+            .skill-chip { font-size: 10px; padding: 1px 6px; }
+            .staff-col li { font-size: 11px; padding: 2px 0 2px 12px; }
+            .staff-col li::before { top: 8px; width: 4px; height: 4px; }
+
+            /* 手机底部导航 */
+            .mobile-nav {
+                position: fixed;
+                left: 0; right: 0; bottom: 0;
+                display: flex;
+                background: #fff;
+                border-top: 1px solid var(--border);
+                padding-bottom: env(safe-area-inset-bottom);
+                z-index: 800;
+                box-shadow: 0 -2px 12px rgba(15,23,42,0.06);
+            }
+            .mobile-nav span {
+                flex: 1;
+                text-align: center;
+                padding: 14px 0;
+                font-size: 13px;
+                font-weight: 600;
+                color: var(--text-light);
+                cursor: pointer;
+                user-select: none;
+            }
+            .mobile-nav span:active { color: var(--blue); background: var(--blue-bg); }
+
+            /* 抽屉：底部弹层 + 握把 */
+            .drawer {
+                top: auto;
+                bottom: 0;
+                right: 0;
+                left: 0;
+                width: 100%;
+                max-width: 100%;
+                height: 86vh;
+                border-radius: 16px 16px 0 0;
+                transform: translateY(105%);
+                transition: transform .3s cubic-bezier(.4,0,.2,1);
+            }
+            .drawer::before {
+                content: "";
+                position: absolute;
+                top: 8px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 40px;
+                height: 4px;
+                border-radius: 2px;
+                background: var(--border-dark);
+            }
+            .drawer.open { transform: translateY(0); }
+            .drawer-head { padding: 22px 16px 14px; }
+            .drawer-body { padding: 16px 16px 40px; }
+            .d-kpis { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="report-header">
+        <div>
+            <h1>跨境口腔项目 · 业务流与组织阵型矩阵</h1>
+            <p>极简商业拓扑版 · 点击任意模块查看完整职责、驾驶舱KPI与红线</p>
+        </div>
+        <div class="report-meta">
+            <div>版本：V4.0 架构完善版</div>
+            <div>状态：财务预警 / 翻译缺口 / 证照推进中</div>
+        </div>
+    </div>
+
+    <!-- 状态筛选 -->
+    <div class="filter-bar" id="filterBar">
+        <span class="filter-label">状态筛选</span>
+        <!-- chips 由 JS 渲染 -->
+    </div>
+
+    <!-- 顶部：核心业务流转带 -->
+    <div class="workflow-bar">
+        <div class="workflow-title">核心业务流转主线 · 点击节点定位模块</div>
+        <div class="workflow-nodes" id="workflowNodes"><!-- JS 渲染 --></div>
+    </div>
+
+    <!-- 管理层阵型 -->
+    <div class="mgmt-section">
+        <div class="workflow-title">管理层阵型 · 决策层与经营管理层的分工、会议机制与向上交流</div>
+        <div class="mgmt-chain" id="mgmtChain"><strong>向上交流路径：</strong>模块 Leader（周经营会，带驾驶舱数据）→ 项目总负责人（月度复盘）→ 股东 / 投资人 / 海外合作机构</div>
+        <div class="mgmt-grid" id="mgmtGrid"></div>
+    </div>
+
+    <!-- 主体：桌面矩阵 -->
+    <div class="matrix-section desktop-matrix">
+        <div class="matrix-grid" id="desktopGrid"><!-- JS 渲染 --></div>
+    </div>
+
+    <!-- 主体：移动端堆叠视图 -->
+    <div class="matrix-section mobile-stack" id="mobileStack"><!-- JS 渲染 --></div>
+
+    <!-- 人员能力矩阵 -->
+    <div class="staff-section">
+        <div class="workflow-title" style="padding: 0 0 12px;">人员能力矩阵 · 各模块管理与执行人员的能力要求与工作内容</div>
+        <div id="staffList"></div>
+    </div>
+</div>
+
+<!-- 手机底部导航 -->
+<nav class="mobile-nav">
+    <span data-target=".workflow-bar">流程主线</span>
+    <span data-target=".mgmt-section">管理层</span>
+    <span data-target=".mobile-stack">业务矩阵</span>
+    <span data-target=".staff-section">人员能力</span>
+</nav>
+
+<!-- 详情抽屉 -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="drawer">
+    <div class="drawer-head">
+        <div class="d-title">
+            <span id="drawerTitle">模块详情</span>
+            <button class="drawer-close" id="drawerClose" aria-label="关闭">✕</button>
+        </div>
+        <div id="drawerTag" style="margin-top:6px;"></div>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<script>
+/* ==================== 数据层 ==================== */
+
+const STATUS = {
+    green:  { label: '正常', cls: 'green' },
+    yellow: { label: '关注', cls: 'yellow' },
+    red:    { label: '预警', cls: 'red' }
+};
+
+const MODULES = [
+    {
+        id: 'marketing',
+        name: '市场模块 (Marketing)',
+        line: 'front',
+        status: 'green',
+        team: 'Leader + ToC引流组(3人) + ToB拓展组(2人)',
+        summary: '<strong>ToC引流组3人 + ToB拓展2人</strong><br>包含：ToC线上引流、ToB渠道、KOL矩阵、线索初筛。',
+        duties: [
+            'ToC 线上引流：SEO/SEM 投放、海外社媒运营（IG/TikTok/FB）、内容种草',
+            'ToB 渠道拓展：海外诊所、体检机构、保险经纪、留学生社群合作',
+            'KOL/KOC 矩阵：海外华人博主合作、口碑内容分发',
+            '线索清洗：渠道来源标记、初步分层（高/中/低意向）后交棒运营'
+        ],
+        ability: '懂海外社媒玩法与投放 ROI 测算，具备商务 BD 拓展与内容本地化能力。',
+        kpis: [
+            { label: '月新增线索', value: 128, unit: '条' },
+            { label: '社媒粉丝', value: 3.6, unit: 'k', decimals: 1 },
+            { label: 'ToB 渠道签约', value: 6, unit: '家' }
+        ],
+        redline: '只负责引流与线索初筛，不负责 C 端谈单。',
+        chainUp: null,
+        chainDown: '交棒「线索名单」→ 运营模块过滤分配'
+    },
+    {
+        id: 'operations',
+        name: '运营模块 (Operations)',
+        line: 'middle',
+        status: 'green',
+        team: '经理 + 品宣/活动执行(2人) + 线上客服组(2人)',
+        summary: '<strong>经理 + 4执行（含线上客服组2人）</strong><br>包含：海外品宣、小程序、活动支持、被动咨询承接过滤。',
+        duties: [
+            '海外品宣：品牌内容、本地化物料、口碑维护',
+            '小程序与内部系统：上线维护、数据埋点',
+            '活动支持：落地活动策划、直播、义诊执行',
+            '线上被动咨询：全渠道承接（官网/社媒私信/小程序）→ 过滤无效线索 → 分配给销售',
+            'SOP 体系与经营数据看板搭建'
+        ],
+        ability: '流程抽象、平台统筹、活动策划、系统维护，客服组具备多语言即时响应能力。',
+        kpis: [
+            { label: '咨询首响时长', value: 5, unit: 'min 内' },
+            { label: 'SOP 覆盖率', value: 92, unit: '%' },
+            { label: '满意度体系', value: 4.8, unit: '分', decimals: 1 },
+            { label: '有效分配及时率', value: 98, unit: '%' }
+        ],
+        redline: '承接被动咨询仅做过滤分配，严禁越位替销售逼单。',
+        chainUp: '承接「线索名单」← 市场模块',
+        chainDown: '交棒「有效分配 / 被动咨询」→ 销售模块'
+    },
+    {
+        id: 'admin',
+        name: '行政模块',
+        line: 'support',
+        status: 'yellow',
+        team: '单兵 / 外包法务',
+        summary: '<strong>单兵/外包法务</strong><br>证照办理(60%)、场地租赁。',
+        duties: [
+            '证照办理：医疗资质审批（进度 60%）',
+            '场地租赁与物业对接',
+            '基础法务：合同模板、跨境合作合规初审',
+            '外联跑办：使领馆、卫生部门、当地机构对接'
+        ],
+        ability: '极强外联跑办能力，熟悉医疗资质审批流程与基础法务。',
+        kpis: [
+            { label: '证照办理进度', value: 60, unit: '%' },
+            { label: '本周待办', value: 12, unit: '项' },
+            { label: '合规初审完成', value: 8, unit: '份' }
+        ],
+        redline: '合规审查是生命线，推进证照必须过半数。',
+        chainUp: null,
+        chainDown: '为全业务线提供合规与后勤兜底'
+    },
+    {
+        id: 'sales',
+        name: '销售模块 (Sales)',
+        line: 'front',
+        status: 'green',
+        team: 'Leader + ToC咨询师(3人) + 线上成交组(2人)',
+        summary: '<strong>Leader + 3咨询师 + 线上成交组2人</strong><br>包含：ToC终端成交、线上咨询转化、回款催收。',
+        duties: [
+            'ToC 终端成交：方案讲解、逼单转化、回款催收',
+            '线上成交组：承接运营分配的被动咨询，即时响应转化',
+            '长周期培育：未成交线索定期回访、抗时差排班覆盖客源时区',
+            '价格体系执行：报价、折扣审批、套餐组合'
+        ],
+        ability: '高客单逼单逻辑、线索分配机制、抗时差沟通能力。',
+        kpis: [
+            { label: '本月成交', value: 9, unit: '单' },
+            { label: '线索转化率', value: 7.0, unit: '%', decimals: 1 },
+            { label: '线索跟进及时率', value: 98, unit: '%' }
+        ],
+        redline: '不得过度承诺医疗效果。',
+        chainUp: '承接「有效分配 / 被动咨询」← 运营模块',
+        chainDown: '交棒「成交订单」→ 服务模块接待'
+    },
+    {
+        id: 'medical',
+        name: '医生 & 护士模块',
+        line: 'middle',
+        status: 'green',
+        team: '医疗主任 + 护士长 + 医护团队',
+        summary: '<strong>医疗主任 + 护士长 + 团队</strong><br>包含：医疗交付、感控耗材、术后随访。',
+        duties: [
+            '医疗交付：方案制定与执行（平均 2.5 天）',
+            '病历标准把控：高级职称审核、病历合规',
+            '感控与耗材：SOP 执行、耗材盘点',
+            '术后随访： follow-up 计划执行与效果追踪'
+        ],
+        ability: '高级职称医疗团队，病历标准把控，标准化方案交付。',
+        kpis: [
+            { label: '接诊人次', value: 46, unit: '人次' },
+            { label: '方案通过率', value: 92, unit: '%' },
+            { label: '方案交付周期', value: 2.5, unit: '天', decimals: 1 },
+            { label: '随访完成率', value: 88, unit: '%' }
+        ],
+        redline: '医疗质量与感控零容忍，耗材已 2 项预警需补货。',
+        chainUp: '承接「落地陪诊」← 服务模块',
+        chainDown: '交棒「术后随访」→ 服务模块持续跟进'
+    },
+    {
+        id: 'finance',
+        name: '财务模块',
+        line: 'support',
+        status: 'red',
+        team: '财务主管 (1人)',
+        summary: '<strong>财务主管 (1人)</strong><br>双账套、收付管理、外汇合规。',
+        duties: [
+            '双账套管理：境内外账务分离核算',
+            '收付管理：账期、付款与月度结账计划',
+            '外汇合规：跨境收付路径设计与申报',
+            '成本管控：支出审核与台账管理'
+        ],
+        ability: '跨境财税实操经验，外汇合规路径设计能力。',
+        kpis: [
+            { label: '月度结账及时率', value: 100, unit: '%' },
+            { label: '税务申报合规率', value: 100, unit: '%' },
+            { label: '单据处理时效', value: 2, unit: '天内' }
+        ],
+        redline: '外汇通道受阻急需解决，账务合规零差错。',
+        chainUp: null,
+        chainDown: '为全业务线提供收付与合规支撑'
+    },
+    {
+        id: 'service',
+        name: '服务模块 (Customer Success)',
+        line: 'middle',
+        status: 'yellow',
+        team: 'Leader + 管家/翻译(4人，翻译缺口2人招聘中)',
+        summary: '<strong>Leader + 4管家/翻译</strong><br>包含：接送机、住宿、陪诊翻译、客诉处理。',
+        duties: [
+            '高端接待：接送机、住宿安排、行程管家',
+            '陪诊翻译：多语种医疗翻译（当前最大缺口）',
+            '客诉处理：100% 响应、危机公关',
+            '复购运营：复诊提醒、转介绍激励'
+        ],
+        ability: '高端接待礼仪、多语种翻译管理、危机公关能力。',
+        kpis: [
+            { label: '在管客户', value: 23, unit: '人' },
+            { label: '复诊率', value: 65, unit: '%' },
+            { label: '转介绍率', value: 18, unit: '%' },
+            { label: '客诉响应', value: 100, unit: '%' }
+        ],
+        redline: '客户体验是底线，翻译缺口为当前最大瓶颈（缺2人）。',
+        chainUp: '承接「成交订单」← 销售模块',
+        chainDown: '交棒「落地陪诊」→ 医疗模块，并回收「术后随访」'
+    }
+];
+
+const MGMT = [
+    {
+        id: 'exec',
+        tier: '决策层',
+        title: '创始人 / 项目总负责人',
+        members: '创始人 + 财务主管（列席）',
+        brief: '定方向、配资源、对外向上交流',
+        duties: [
+            '战略与里程碑：定阶段目标，审批证照办理、外汇通道等关键卡点',
+            '资源调配：人员编制与资源在模块间的增减决策',
+            '向上交流：对股东/投资人汇报经营面，对海外合作机构、ToB 大客户做终局谈判',
+            '危机决策：客诉升级、合规风险等突发事项的一票裁决'
+        ],
+        cadence: '月度经营复盘会 + 里程碑节点专项会',
+        output: '阶段目标书、资源调配决议、对外合作签约',
+        report: '向下：向各模块 Leader 传导目标；向上：对股东 / 投资人负责',
+        kpis: [
+            { label: '里程碑达成', value: 3, unit: '/4项' },
+            { label: '关键卡点解决', value: 1, unit: '/2项' },
+            { label: '决议闭环率', value: 100, unit: '%' }
+        ],
+        redline: '经营合规与医疗安全，拥有一票否决权。'
+    },
+    {
+        id: 'leader',
+        tier: '经营管理层',
+        title: '模块 Leader 经营组',
+        members: '市场 / 运营 / 销售 / 服务 / 医护 / 财务 / 行政 共7位Leader',
+        brief: '按项目进程拆目标、跨模块分工协调',
+        duties: [
+            '目标拆解：按项目进程把月度目标拆解到周、到人',
+            '跨模块分工：线索口径、交棒责任、资源冲突的横向对齐',
+            '驾驶舱汇报：周会带数据汇报，异常指标当场给出对策',
+            '人员带教：小组骨干培养与梯队补位'
+        ],
+        cadence: '周经营会（驾驶舱数据）+ 跨模块专题会（按需召集）',
+        output: '周报、模块 KPI 达成表、跨模块协作决议',
+        report: '向上：对项目总负责人汇报；向下：统筹各执行小组',
+        kpis: [
+            { label: '月度目标达成率', value: 85, unit: '%' },
+            { label: '跨模块协作议题闭环', value: 90, unit: '%' },
+            { label: '周会驾驶舱覆盖率', value: 100, unit: '%' }
+        ],
+        redline: '交棒接口责任到人，不得互相推诿；异常指标必须带对策上会。'
+    }
+];
+
+const FLOW = [
+    { name: '市场获客 (ToB+线上)', sub: '交棒：线索名单', link: 'marketing' },
+    { name: '运营过滤与统筹', sub: '交棒：有效分配/被动咨询', link: 'operations' },
+    { name: '销售转化 (ToC+线上)', sub: '交棒：成交订单', link: 'sales' },
+    { name: '服务接待与体验', sub: '交棒：落地陪诊', link: 'service' },
+    { name: '医疗交付 (医/护)', sub: '交棒：术后随访', link: 'medical' }
+];
+
+/* 桌面矩阵布局：三条业务线 × 三行 */
+const LINES = [
+    { key: 'front',   title: '前端业务线', sub: '创收与拉新' },
+    { key: 'middle',  title: '中台与交付线', sub: '基建与履约' },
+    { key: 'support', title: '职能支撑线', sub: '合规与后勤' }
+];
+const ROWS = [
+    { label: '核心模块', cols: ['marketing', 'operations', 'admin'] },
+    { label: '模块详情', cols: ['sales', 'medical', 'finance'] },
+    { label: '交付体验', cols: [null, 'service', null] }
+];
+const MOBILE_GROUPS = [
+    { key: 'front',   title: '前端业务线 · 创收与拉新' },
+    { key: 'middle',  title: '中台与交付线 · 基建与履约' },
+    { key: 'support', title: '职能支撑线 · 合规与后勤' }
+];
+
+const byId = id => MODULES.find(m => m.id === id);
+
+/* ==================== 渲染层 ==================== */
+
+function tagHtml(status) {
+    const s = STATUS[status];
+    return `<span class="m-tag ${s.cls}">${s.label}</span>`;
+}
+
+function kpiSummary(m) {
+    return m.kpis.map(k => {
+        const v = k.decimals ? k.value.toFixed(k.decimals) : k.value;
+        return `${k.label} ${v}${k.unit}`;
+    }).join(' | ');
+}
+
+/* 流程带 */
+document.getElementById('workflowNodes').innerHTML = FLOW.map((f, i) =>
+    `${i > 0 ? '<div class="wf-arrow">→</div>' : ''}` +
+    `<div class="wf-node" data-link="${f.link}" title="点击定位模块">${f.name}<span class="wf-node-sub">${f.sub}</span></div>`
+).join('');
+
+/* 桌面矩阵 */
+(function renderDesktop() {
+    let html = `<div class="matrix-cell m-header" style="border-top:none;border-left:none;"></div>`;
+    LINES.forEach(l => {
+        html += `<div class="matrix-cell m-header">${l.title}<span>${l.sub}</span></div>`;
+    });
+    ROWS.forEach((row, ri) => {
+        html += `<div class="matrix-cell m-sidebar"${ri > 0 ? ' style="border-top:none;"' : ''}>${row.label}</div>`;
+        row.cols.forEach(id => {
+            if (!id) {
+                html += `<div class="matrix-cell" style="background:#FAFAFA;${ri > 0 ? 'border-top:none;' : ''}${ri === ROWS.length - 1 ? 'border-bottom:none;' : ''}"></div>`;
+                return;
+            }
+            const m = byId(id);
+            html += `
+            <div class="matrix-cell m-module" data-module="${m.id}"${ri > 0 ? ' style="border-top:none;"' : ''}${ri === ROWS.length - 1 ? ' style="border-top:none;border-bottom:none;"' : ''}>
+                <div class="m-title-row">
+                    <div class="m-title">${m.name}</div>
+                    ${tagHtml(m.status)}
+                </div>
+                <div class="m-details">${m.summary}</div>
+                <div class="m-more">▸ 点击查看职责 / KPI / 红线</div>
+                <div class="tooltip">
+                    <strong>核心能力：</strong>${m.ability}<br>
+                    <strong>驾驶舱：</strong>${kpiSummary(m)}<br>
+                    <strong>红线：</strong>${m.redline}
+                </div>
+            </div>`;
+        });
+    });
+    document.getElementById('desktopGrid').innerHTML = html;
+})();
+
+/* 移动端堆叠视图 */
+(function renderMobile() {
+    let html = '';
+    MOBILE_GROUPS.forEach(g => {
+        html += `<div class="ms-group-title">${g.title}</div>`;
+        MODULES.filter(m => m.line === g.key).forEach(m => {
+            html += `
+            <div class="ms-card" data-module="${m.id}" data-status="${m.status}">
+                <div class="m-title-row">
+                    <div class="m-title">${m.name}</div>
+                    ${tagHtml(m.status)}
+                </div>
+                <div class="m-details">${m.summary}</div>
+                <div class="ms-hint">▸ 点击查看完整职责 / KPI / 红线</div>
+            </div>`;
+        });
+    });
+    document.getElementById('mobileStack').innerHTML = html;
+})();
+
+/* 管理层阵型（一级页面内联展示，无弹窗） */
+(function renderMgmt() {
+    document.getElementById('mgmtGrid').innerHTML = MGMT.map(g => `
+        <div class="mgmt-card">
+            <div class="mgmt-tier">${g.tier}</div>
+            <div class="mgmt-name">${g.title}</div>
+            <div class="m-details"><strong>${g.members}</strong> · ${g.brief}</div>
+            <ul>${g.duties.map(d => `<li>${d}</li>`).join('')}</ul>
+            <div class="mgmt-meta">
+                <strong>会议节奏：</strong>${g.cadence}<br>
+                <strong>核心输出：</strong>${g.output}<br>
+                <strong>汇报线：</strong>${g.report}
+            </div>
+            <div class="mgmt-kpis">${g.kpis.map(k => {
+                const v = k.decimals ? k.value.toFixed(k.decimals) : k.value;
+                return `<span class="mgmt-kpi"><strong>${v}<small style="font-size:11px;font-weight:normal;">${k.unit}</small></strong>${k.label}</span>`;
+            }).join('')}</div>
+            <div class="mgmt-redline">⛔ 红线：${g.redline}</div>
+        </div>`).join('');
+})();
+
+/* 人员能力矩阵（一级内联，无二级层） */
+const STAFF = [
+    {
+        name: '市场模块',
+        head: 'Leader + ToC引流组(3) + ToB拓展组(2)',
+        mgmt: {
+            role: '市场 Leader（1人）',
+            skills: ['增长策略', 'ROI 测算', '渠道 BD', '目标管理'],
+            duties: ['制定获客策略与预算分配', '渠道与 KOL 合作谈判签约', '线索漏斗与获客成本管控']
+        },
+        exec: {
+            role: 'ToC引流组 3人 + ToB拓展组 2人',
+            skills: ['内容制作', '投放执行', '商务拜访'],
+            duties: ['社媒内容与广告投放执行', 'ToB 渠道拜访与关系维护', '线索初筛与渠道来源标记']
+        }
+    },
+    {
+        name: '运营模块',
+        head: '经理 + 品宣/活动执行(2) + 线上客服组(2)',
+        mgmt: {
+            role: '运营经理（1人）',
+            skills: ['流程抽象', 'SOP 设计', '数据看板', '活动策划'],
+            duties: ['统筹品宣/小程序/活动排期', '制定被动咨询过滤与分配规则', '对接各模块协作与系统需求']
+        },
+        exec: {
+            role: '品宣/活动执行 2人 + 线上客服 2人',
+            skills: ['文案设计', '客服话术', '多语言响应'],
+            duties: ['品牌内容产出与活动落地', '被动咨询承接→过滤→分配', '满意度回访与舆情维护']
+        }
+    },
+    {
+        name: '销售模块',
+        head: 'Leader + ToC咨询师(3) + 线上成交组(2)',
+        mgmt: {
+            role: '销售 Leader（1人）',
+            skills: ['高客单逼单', '线索分配', '团队激励'],
+            duties: ['线索分配与转化率管理', '价格与折扣审批', '回款催收督导与目标复盘']
+        },
+        exec: {
+            role: 'ToC咨询师 3人 + 线上成交组 2人',
+            skills: ['方案讲解', '逼单技巧', '抗时差沟通'],
+            duties: ['客户咨询转化与跟单', '未成交线索培育回访', '订单跟进与回款催收']
+        }
+    },
+    {
+        name: '医生 & 护士模块',
+        head: '医疗主任 + 护士长 + 医护团队',
+        mgmt: {
+            role: '医疗主任 + 护士长',
+            skills: ['高级职称', '病历标准', '感控管理'],
+            duties: ['医疗方案终审与质量把控', '感控 SOP 与耗材管理', '随访计划制定与考核']
+        },
+        exec: {
+            role: '医生团队 + 护士团队',
+            skills: ['种植/正畸专项', '护理操作', '病历书写'],
+            duties: ['接诊与方案执行（2.5天交付）', '术后护理与随访执行', '耗材盘点与诊室准备']
+        }
+    },
+    {
+        name: '服务模块',
+        head: 'Leader + 管家/翻译(4，翻译缺口2)',
+        mgmt: {
+            role: '服务 Leader（1人）',
+            skills: ['高端接待', '危机公关', '多语种管理'],
+            duties: ['接待 SOP 与体验标准制定', '翻译资源排班与缺口补齐', '客诉升级处理与转介绍运营']
+        },
+        exec: {
+            role: '管家/翻译 4人',
+            skills: ['多语种翻译', '接待礼仪', '应急处置'],
+            duties: ['接送机/住宿/行程执行', '陪诊翻译与就医陪同', '客诉一线响应与复诊提醒']
+        }
+    },
+    {
+        name: '财务模块',
+        head: '财务主管(1) + 外包支持',
+        mgmt: {
+            role: '财务主管（1人）',
+            skills: ['跨境财税', '外汇合规', '核算管理'],
+            duties: ['双账套核算与经营报表', '外汇路径设计与申报', '结账时效与台账管理']
+        },
+        exec: {
+            role: '出纳/代账（外包）',
+            skills: ['基础会计', '单据处理'],
+            duties: ['日常收付与单据整理', '银行与税务事务跑办', '凭证归档与台账维护']
+        }
+    },
+    {
+        name: '行政模块',
+        head: '行政单兵 + 外包法务',
+        mgmt: {
+            role: '行政负责人（单兵）',
+            skills: ['外联跑办', '资质审批', '基础法务'],
+            duties: ['证照推进计划与风险管理', '场地租赁与物业统筹', '外包法务协同管理']
+        },
+        exec: {
+            role: '外包法务/兼职支持',
+            skills: ['合同审核', '合规文书'],
+            duties: ['合同模板维护与审核', '合规文件出具', '证照材料准备协助']
+        }
+    }
+];
+
+(function renderStaff() {
+    const col = (side, c) => `
+        <div class="staff-col ${side}">
+            <div class="staff-col-label">${side === 'mgmt' ? '管理人员' : '执行人员'}</div>
+            <div class="staff-role"><strong>${c.role}</strong></div>
+            <div class="staff-sub">能力要求</div>
+            <div class="skill-chips">${c.skills.map(s => `<span class="skill-chip">${s}</span>`).join('')}</div>
+            <div class="staff-sub">工作内容</div>
+            <ul>${c.duties.map(d => `<li>${d}</li>`).join('')}</ul>
+        </div>`;
+    document.getElementById('staffList').innerHTML = STAFF.map(s => `
+        <div class="staff-module">
+            <div class="staff-head">${s.name}<small>${s.head}</small></div>
+            <div class="staff-cols">${col('mgmt', s.mgmt)}${col('exec', s.exec)}</div>
+        </div>`).join('');
+})();
+
+/* 筛选 chips */
+(function renderFilter() {
+    const bar = document.getElementById('filterBar');
+    const defs = [
+        { key: 'all',    label: '全部' },
+        { key: 'green',  label: '正常' },
+        { key: 'yellow', label: '关注' },
+        { key: 'red',    label: '预警' }
+    ];
+    bar.insertAdjacentHTML('beforeend', defs.map((d, i) =>
+        `<span class="chip${i === 0 ? ' active' : ''}" data-filter="${d.key}">${d.label}</span>`
+    ).join(''));
+    bar.addEventListener('click', e => {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        bar.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const f = chip.dataset.filter;
+        document.querySelectorAll('[data-module]').forEach(el => {
+            const m = byId(el.dataset.module);
+            el.classList.toggle('dimmed', f !== 'all' && m.status !== f);
+        });
+    });
+})();
+
+/* ==================== 交互层 ==================== */
+
+/* 模块点击 → 打开抽屉 */
+document.addEventListener('click', e => {
+    const card = e.target.closest('[data-module]');
+    if (card) openDrawer(card.dataset.module);
+});
+
+/* 手机底部导航 → 平滑滚动到对应板块 */
+document.querySelectorAll('.mobile-nav [data-target]').forEach(el => {
+    el.addEventListener('click', () => {
+        const t = document.querySelector(el.dataset.target);
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+});
+
+/* 流程带节点点击 → 高亮 + 滚动定位 */
+document.getElementById('workflowNodes').addEventListener('click', e => {
+    const node = e.target.closest('.wf-node');
+    if (!node) return;
+    const target = document.querySelectorAll(`[data-module="${node.dataset.link}"]`);
+    if (!target.length) return;
+    const visible = Array.from(target).find(el => el.offsetParent !== null) || target[0];
+    visible.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    target.forEach(el => {
+        el.classList.remove('flash');
+        void el.offsetWidth; /* 重启动画 */
+        el.classList.add('flash');
+        setTimeout(() => el.classList.remove('flash'), 1600);
+    });
+});
+
+/* KPI 数字滚动动画 */
+function animateCount(el) {
+    const target = parseFloat(el.dataset.value);
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const dur = 600;
+    const start = performance.now();
+    function tick(now) {
+        const p = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.firstChild.textContent = (target * eased).toFixed(decimals);
+        if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+}
+
+/* 抽屉 */
+const drawer = document.getElementById('drawer');
+const overlay = document.getElementById('drawerOverlay');
+
+function openDrawer(id) {
+    const m = byId(id);
+    if (!m) return;
+    document.getElementById('drawerTitle').textContent = m.name;
+    document.getElementById('drawerTag').innerHTML = tagHtml(m.status);
+
+    const kpis = m.kpis.map(k => `
+        <div class="d-kpi">
+            <div class="k-val" data-value="${k.value}" data-decimals="${k.decimals || 0}">${(0).toFixed(k.decimals || 0)}<small>${k.unit}</small></div>
+            <div class="k-label">${k.label}</div>
+        </div>`).join('');
+
+    const chain = [
+        m.chainUp ? `<div class="chain-item"><strong>上游：</strong>${m.chainUp}</div>` : '',
+        m.chainDown ? `<div class="chain-item"><strong>下游：</strong>${m.chainDown}</div>` : ''
+    ].join('');
+
+    document.getElementById('drawerBody').innerHTML = `
+        <div class="d-section">
+            <h4>团队编制</h4>
+            <div class="d-team">${m.team}</div>
+        </div>
+        <div class="d-section">
+            <h4>工作内容</h4>
+            <ul>${m.duties.map(d => `<li>${d}</li>`).join('')}</ul>
+        </div>
+        <div class="d-section">
+            <h4>核心能力</h4>
+            <div style="font-size:13px;color:var(--text);">${m.ability}</div>
+        </div>
+        <div class="d-section">
+            <h4>驾驶舱 KPI</h4>
+            <div class="d-kpis">${kpis}</div>
+        </div>
+        <div class="d-section">
+            <h4>红线</h4>
+            <div class="d-redline">⛔ ${m.redline}</div>
+        </div>
+        ${chain ? `<div class="d-section"><h4>上下游交棒</h4><div class="d-chain">${chain}</div></div>` : ''}`;
+
+    drawer.classList.add('open');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    drawer.querySelectorAll('.k-val').forEach(animateCount);
+}
+
+function closeDrawer() {
+    drawer.classList.remove('open');
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+overlay.addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+</script>
+
+</body>
+</html>
